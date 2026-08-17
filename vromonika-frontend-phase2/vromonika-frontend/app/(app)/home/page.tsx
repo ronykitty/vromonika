@@ -19,7 +19,7 @@ export default async function HomePage() {
     ? await supabase.from("trips").select("id", { count: "exact", head: true }).eq("owner_id", user.id)
     : { count: 0 };
 
-  const name = profile?.display_name || profile?.username || "";
+  const name = (profile as any)?.display_name || (profile as any)?.username || ""; —
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8">
